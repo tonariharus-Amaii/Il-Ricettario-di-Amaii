@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#687b62">
+<meta name="description" content="Il quaderno di cucina personale di Amaii Moore.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Il Ricettario di Amaii</title>
+<style>
+:root{--ink:#39463b;--muted:#788174;--sage:#71836b;--sage2:#e7ecdf;--paper:#fbf8ef;--cream:#f3eddf;--wood:#b58d67;--line:#e4ddcd;--rose:#b77e78;--shadow:0 12px 32px #43503b12}
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:#e8e8dc;border-right:1px solid #d9d9ca;padding:28px 18px;display:flex;flex-direction:column;gap:26px}
+.brand{padding:10px 12px}.brand .mark{font-size:28px}.brand h1{font-size:23px;line-height:1.15;font-weight:normal;margin:9px 0 5px;color:#53634e}.brand p{font:12px/1.5 Arial,sans-serif;color:#7a8274;margin:0}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;text-align:left;padding:13px 14px;border-radius:12px;color:#596452;font:14px Arial,sans-serif;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#d7dfcf;color:#3e523e}.nav .ico{width:20px;text-align:center;font-size:17px}
+.side-note{margin-top:auto;background:#f5f0e5;border:1px solid #e4dccb;padding:15px;border-radius:14px;font:12px/1.6 Arial,sans-serif;color:#777b6e}
+main{padding:34px clamp(18px,4vw,60px) 60px;max-width:1450px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8a927f}.date{font:12px Arial,sans-serif;color:#8b8d80}
+.hero{background:linear-gradient(115deg,#e8eadf,#f4eee1);border:1px solid #dedfce;border-radius:22px;padding:clamp(24px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero:after{content:"❀";font-size:150px;line-height:1;color:#c5cdbb;opacity:.5;position:absolute;right:5%;top:4%;transform:rotate(-15deg)}
+.hero h2{font-size:clamp(30px,4vw,46px);font-weight:normal;color:#596b53;margin:10px 0}.hero p{font:14px/1.7 Arial,sans-serif;color:#70786b;max-width:490px;margin:0}.hero .hero-text{position:relative;z-index:1}
+.hero .stamp{position:relative;z-index:1;border:1px solid #b6c0aa;border-radius:50%;width:112px;height:112px;display:grid;place-items:center;text-align:center;color:#71816a;font-size:13px;transform:rotate(8deg);flex:none}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:32px 0 16px}.section-head h3{font-size:25px;font-weight:normal;margin:0}.section-head p{font:12px Arial,sans-serif;color:var(--muted);margin:5px 0 0}
+.btn{border:0;border-radius:999px;background:var(--sage);color:white;padding:11px 17px;font:13px Arial,sans-serif;box-shadow:0 4px 10px #53634e20}.btn:hover{background:#596c53}.btn.secondary{background:#e8ecdf;color:#53634e;box-shadow:none}.btn.danger{background:#f3e5e1;color:#965c55;box-shadow:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.tile .symbol{font-size:25px}.tile strong{display:block;font-size:26px;font-weight:normal;margin:12px 0 3px}.tile span{font:12px Arial,sans-serif;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.field{border:1px solid var(--line);background:#fffdf7;border-radius:10px;padding:11px 12px;color:var(--ink);min-width:0}.search{flex:1;min-width:180px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px}.recipe-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}.recipe-card:hover{transform:translateY(-3px)}.recipe-img{height:145px;background:linear-gradient(135deg,#e9e9dc,#f1e7d6);display:grid;place-items:center;color:#87917e;font-size:42px;overflow:hidden}.recipe-img img{width:100%;height:100%;object-fit:cover}.recipe-body{padding:15px}.tag{display:inline-block;background:#e8ecdf;color:#60705a;border-radius:99px;padding:5px 9px;font:10px Arial,sans-serif}.recipe-body h4{font-size:19px;font-weight:normal;margin:10px 0 6px}.recipe-body p{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:0}.empty{padding:38px 20px;text-align:center;border:1px dashed #d6d2c4;border-radius:16px;color:#818778;font:13px/1.7 Arial,sans-serif}
+.list{display:grid;gap:10px}.list-row{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.list-row strong{font-weight:normal;font-size:17px}.list-row small{display:block;color:var(--muted);font:11px Arial,sans-serif;margin-top:4px}
+.modal-backdrop{position:fixed;inset:0;background:#27312777;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal-backdrop.open{display:flex}.modal{background:var(--paper);border-radius:19px;padding:24px;width:min(680px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 70px #17201755}.modal h3{font-size:25px;font-weight:normal;margin:0 0 18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:grid;gap:6px}.form-field.full{grid-column:1/-1}.form-field label{font:11px Arial,sans-serif;color:#737b6d}.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}textarea{min-height:100px;resize:vertical}.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.modal-actions .right{display:flex;gap:8px}.detail-meta{font:12px Arial,sans-serif;color:var(--muted);margin:8px 0 18px}.detail h4{font-size:17px;font-weight:normal;margin:20px 0 8px}.detail li{font:13px/1.7 Arial,sans-serif;color:#5e685b;margin:5px 0}.detail p{font:13px/1.7 Arial,sans-serif;color:#5e685b;white-space:pre-wrap}
+.mobile-nav{display:none}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}main{padding:20px 16px 95px}.topline{margin-bottom:18px}.hero{padding:24px 20px}.hero .stamp{width:76px;height:76px;font-size:10px}.tiles{gap:9px}.tile{padding:13px}.tile strong{font-size:22px}.tile span{font-size:10px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#f8f5eb;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:none;color:#71806a;font:10px Arial,sans-serif;display:grid;gap:3px;justify-items:center}.mobile-nav button b{font-size:19px;font-weight:normal}.section-head{align-items:center}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.date{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">❀</div><h1>Il Ricettario<br>di Amaii</h1><p>Un quaderno di sapori<br>e piccole meraviglie</p></div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-page="home"><span class="ico">⌂</span> La cucina</button>
+  <button data-page="recipes"><span class="ico">▤</span> Ricettario</button>
+  <button data-page="berries"><span class="ico">❀</span> Bacche</button>
+  <button data-page="ingredients"><span class="ico">◌</span> Ingredienti</button>
+  <button data-page="favorites"><span class="ico">♡</span> Preferiti</button>
+ </nav>
+ <div class="side-note">“Ogni ricetta custodisce un piccolo ricordo.”<br><br>— Il quaderno di Amaii</div>
+</aside>
+<main>
+ <div class="topline"><div class="eyebrow">Il quaderno di cucina di Amaii Moore</div><div class="date" id="today"></div></div>
+ <section id="view"></section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button data-page="home"><b>⌂</b>Cucina</button><button data-page="recipes"><b>▤</b>Ricette</button><button data-page="berries"><b>❀</b>Bacche</button><button data-page="ingredients"><b>◌</b>Ingredienti</button><button data-page="favorites"><b>♡</b>Preferiti</button>
+</nav>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<script>
+const CATEGORIES=["Dolci","Salati","Bevande","Snack Pokémon","Preparazioni per Pokémon"];
+const STORE="amaii-kitchen-v1";
+let data=JSON.parse(localStorage.getItem(STORE)||'null')||{recipes:[],berries:[],ingredients:[]};
+let page="home", editingId=null, detailId=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>localStorage.setItem(STORE,JSON.stringify(data));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=new Date();$("#today").textContent=today.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+function nav(p){page=p;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.page)));
+function heading(title,sub,button=""){return `<div class="section-head"><div><h3>${title}</h3><p>${sub}</p></div>${button}</div>`}
+function recipeCard(r){return `<article class="recipe-card" data-open="${r.id}"><div class="recipe-img">${r.image?`<img src="${r.image}" alt="">`:"❀"}</div><div class="recipe-body"><span class="tag">${esc(r.category)}</span><h4>${esc(r.name)}</h4><p>${esc(r.description||"Una ricetta dal quaderno di Amaii.")}</p></div></article>`}
+function render(){
+ const v=$("#view");
+ if(page==="home"){
+ v.innerHTML=`<div class="hero"><div class="hero-text"><div class="eyebrow">Benvenuti nella mia cucina</div><h2>Un pizzico di magia,<br>un mondo di sapori.</h2><p>Ricette, bacche e ingredienti raccolti con cura. Questo è il piccolo spazio di Amaii dedicato all'arte della cucina.</p></div><div class="stamp">FATTO CON<br>♡ AMORE<br>DA AMAII</div></div>
+ ${heading("Il mio quaderno","Tutto ciò che ho raccolto finora")}
+ <div class="tiles"><div class="tile"><div class="symbol">▤</div><strong>${data.recipes.length}</strong><span>Ricette custodite</span></div><div class="tile"><div class="symbol">❀</div><strong>${data.berries.length}</strong><span>Bacche catalogate</span></div><div class="tile"><div class="symbol">◌</div><strong>${data.ingredients.length}</strong><span>Ingredienti annotati</span></div></div>
+ ${heading("Aggiunte di recente","Le ultime ricette del quaderno",`<button class="btn" onclick="openRecipe()">＋ Nuova ricetta</button>`)}
+ <div class="cards">${data.recipes.slice().reverse().slice(0,3).map(recipeCard).join("")||`<div class="empty">Il quaderno è ancora vuoto.<br>La prima ricetta aspetta solo te!<br><br><button class="btn" onclick="openRecipe()">Scrivi la prima ricetta</button></div>`}</div>`;
+ }else if(page==="recipes"||page==="favorites"){
+ let arr=page==="favorites"?data.recipes.filter(r=>r.favorite):data.recipes;
+ v.innerHTML=`${heading(page==="favorites"?"Le ricette del cuore":"Il ricettario",page==="favorites"?"Le preparazioni che Amaii ama di più":"Tutte le ricette raccolte nel quaderno",`<button class="btn" onclick="openRecipe()">＋ Aggiungi ricetta</button>`)}
+ <div class="toolbar"><input class="field search" id="search" placeholder="Cerca una ricetta..."><select class="field" id="filter"><option value="">Tutte le categorie</option>${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select></div><div class="cards" id="recipeCards">${arr.map(recipeCard).join("")||`<div class="empty">Nessuna ricetta qui per ora.</div>`}</div>`;
+ $("#search").addEventListener("input",filterRecipes);$("#filter").addEventListener("change",filterRecipes);
+ }else{
+ const berries=page==="berries",arr=berries?data.berries:data.ingredients,title=berries?"Archivio delle bacche":"La dispensa degli ingredienti";
+ v.innerHTML=`${heading(title,berries?"Piccoli tesori della natura Pokémon":"Gli ingredienti delle ricette",`<button class="btn" onclick="openItem('${berries?"berries":"ingredients"}')">＋ Aggiungi</button>`)}
+ <div class="toolbar"><input class="field search" id="itemSearch" placeholder="Cerca nell'archivio..."></div><div class="list" id="itemList">${arr.map(itemRow).join("")||`<div class="empty">L'archivio è ancora vuoto.<br>Puoi aggiungere il primo elemento quando vuoi.</div>`}</div>`;
+ $("#itemSearch").addEventListener("input",()=>renderItems(arr));
+ }
+ wireCards();
+}
+function filterRecipes(){let q=$("#search").value.toLowerCase(),f=$("#filter").value;let arr=(page==="favorites"?data.recipes.filter(r=>r.favorite):data.recipes).filter(r=>(r.name+" "+(r.description||"")).toLowerCase().includes(q)&&(!f||r.category===f));$("#recipeCards").innerHTML=arr.map(recipeCard).join("")||`<div class="empty">Nessun risultato trovato.</div>`;wireCards()}
+function itemRow(x){return `<div class="list-row"><div><strong>${esc(x.name)}</strong><small>${esc(x.description||"Nessuna descrizione")}</small></div><button class="btn secondary" onclick="editItem('${x.id}','${page}')">Modifica</button></div>`}
+function renderItems(arr){let q=$("#itemSearch").value.toLowerCase();$("#itemList").innerHTML=arr.filter(x=>(x.name+" "+(x.description||"")).toLowerCase().includes(q)).map(itemRow).join("")||`<div class="empty">Nessun elemento trovato.</div>`}
+function wireCards(){document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>showRecipe(el.dataset.open)))}
+function openModal(html){$("#modal").innerHTML=html;$("#modalBackdrop").classList.add("open")}
+function closeModal(){$("#modalBackdrop").classList.remove("open")}
+$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
+function openRecipe(id=null){editingId=id;let r=id?data.recipes.find(x=>x.id===id):{};openModal(`<h3>${id?"Modifica la ricetta":"Una nuova ricetta"}</h3><form id="recipeForm"><div class="form-grid">
+<div class="form-field full"><label>Nome della ricetta *</label><input name="name" required value="${esc(r.name||"")}" placeholder="Es. Biscotti alle bacche"></div>
+<div class="form-field"><label>Categoria</label><select name="category">${CATEGORIES.map(c=>`<option ${r.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+<div class="form-field"><label>Difficoltà</label><select name="difficulty">${["Facile","Media","Difficile"].map(c=>`<option ${r.difficulty===c?"selected":""}>${c}</option>`).join("")}</select></div>
+<div class="form-field"><label>Preparazione (minuti)</label><input name="prep" type="number" min="0" value="${r.prep??""}"></div><div class="form-field"><label>Cottura (minuti)</label><input name="cook" type="number" min="0" value="${r.cook??""}"></div>
+<div class="form-field"><label>Porzioni</label><input name="servings" type="number" min="1" value="${r.servings??1}"></div><div class="form-field"><label>Fotografia</label><input name="image" type="file" accept="image/*" id="recipeImage"></div>
+<div class="form-field full"><label>Descrizione</label><textarea name="description" placeholder="Una piccola presentazione...">${esc(r.description||"")}</textarea></div>
+<div class="form-field full"><label>Ingredienti (uno per riga, con quantità)</label><textarea name="items" placeholder="200 g di farina&#10;1 uovo&#10;2 bacche">${esc(r.items||"")}</textarea></div>
+<div class="form-field full"><label>Procedimento</label><textarea name="steps" placeholder="Descrivi i passaggi della preparazione...">${esc(r.steps||"")}</textarea></div>
+<div class="form-field full"><label>Note di Amaii</label><textarea name="notes">${esc(r.notes||"")}</textarea></div></div>
+<div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Annulla</button><div class="right"><button class="btn" type="submit">Salva ricetta</button></div></div></form>`);
+ $("#recipeForm").addEventListener("submit",async e=>{e.preventDefault();let f=new FormData(e.target),file=$("#recipeImage").files[0],image=r.image||"";if(file)image=await resizeImage(file);let obj={id:r.id||uid(),name:f.get("name").trim(),category:f.get("category"),difficulty:f.get("difficulty"),prep:+f.get("prep")||0,cook:+f.get("cook")||0,servings:+f.get("servings")||1,description:f.get("description"),items:f.get("items"),steps:f.get("steps"),notes:f.get("notes"),image,favorite:!!r.favorite,created:r.created||Date.now()};if(id)data.recipes=data.recipes.map(x=>x.id===id?obj:x);else data.recipes.push(obj);save();closeModal();render()});
+}
+function resizeImage(file){return new Promise(resolve=>{let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.78))};img.src=reader.result};reader.readAsDataURL(file)})}
+function showRecipe(id){let r=data.recipes.find(x=>x.id===id);if(!r)return;detailId=id;openModal(`<div class="detail">${r.image?`<img src="${r.image}" style="width:100%;max-height:230px;object-fit:cover;border-radius:12px">`:""}<span class="tag">${esc(r.category)}</span><h3 style="margin-top:12px">${esc(r.name)}</h3><div class="detail-meta">${esc(r.difficulty||"")} · Preparazione ${r.prep||0} min · Cottura ${r.cook||0} min · ${r.servings||1} porzioni</div><p>${esc(r.description||"")}</p><h4>Ingredienti</h4><ul>${(r.items||"").split("\n").filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>Procedimento</h4><p>${esc(r.steps||"Da completare.")}</p>${r.notes?`<h4>Note di Amaii</h4><p>${esc(r.notes)}</p>`:""}</div><div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Chiudi</button><div class="right"><button class="btn secondary" onclick="toggleFavorite('${id}')">${r.favorite?"♥ Preferita":"♡ Preferiti"}</button><button class="btn secondary" onclick="openRecipe('${id}')">Modifica</button><button class="btn danger" onclick="deleteRecipe('${id}')">Elimina</button></div></div>`)}
+function toggleFavorite(id){let r=data.recipes.find(x=>x.id===id);r.favorite=!r.favorite;save();showRecipe(id);render()}
+function deleteRecipe(id){if(confirm("Vuoi eliminare questa ricetta?")){data.recipes=data.recipes.filter(x=>x.id!==id);save();closeModal();render()}}
+function openItem(kind,id=null){let arr=data[kind],x=id?arr.find(y=>y.id===id):{};openModal(`<h3>${id?"Modifica elemento":"Aggiungi all'archivio"}</h3><form id="itemForm"><div class="form-grid"><div class="form-field full"><label>Nome *</label><input name="name" required value="${esc(x.name||"")}"></div><div class="form-field full"><label>Descrizione e proprietà</label><textarea name="description">${esc(x.description||"")}</textarea></div></div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Annulla</button><button class="btn">Salva</button></div></form>`);$("#itemForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target),o={id:x.id||uid(),name:f.get("name").trim(),description:f.get("description")};if(id)arr=arr.map(y=>y.id===id?o:y);else arr.push(o);data[kind]=arr;save();closeModal();render()})}
+function editItem(id,p){openItem(p,id)}
+wireCards();render();
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "Il Ricettario di Amaii",
+  "short_name": "Ricettario Amaii",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#687b62",
+  "description": "Il quaderno di cucina personale di Amaii Moore.",
+  "icons": []
+}
